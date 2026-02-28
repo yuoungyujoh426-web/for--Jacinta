@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just For You Jacinta ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(0,0,0,0.5);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 85%;
+    max-width: 500px;
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: white;
+    color: #ff4d6d;
+}
+
+.no {
+    background: #ffd700;
+    color: black;
+    position: relative;
+}
+
+#message {
+    margin-top: 20px;
+    min-height: 80px;
+    font-size: 18px;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.6);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 id="question">Jacinta… do you believe some people come into your life for a reason? ❤️</h2>
+
+    <button class="yes" onclick="nextQuestion()">Yes</button>
+    <button class="no" onmouseover="moveNo()">No</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+let step = 0;
+
+const questions = [
+"Do you believe some people come into your life for a reason? ❤️",
+"Do I make you smile sometimes? 😊",
+"Do you feel safe when we talk? 💫",
+"Do you think we have something special? ✨",
+"Can I tell you something from my heart? ❤️"
+];
+
+const finalMessage = "Jacinta… you are more than my best friend. You are my peace, my happiness, and the most beautiful part of my days. I care about you deeply… and yes, I truly love you. ❤️";
+
+function nextQuestion() {
+    step++;
+    if (step < questions.length) {
+        document.getElementById("question").innerText = "Jacinta… " + questions[step];
+    } else {
+        document.getElementById("question").innerText = "❤️";
+        document.querySelector(".yes").style.display = "none";
+        document.querySelector(".no").style.display = "none";
+        typeWriter();
+    }
+}
+
+function moveNo() {
+    const btn = document.querySelector(".no");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+}
+
+let index = 0;
+function typeWriter() {
+    if (index < finalMessage.length) {
+        document.getElementById("message").innerHTML += finalMessage.charAt(index);
+        index++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
